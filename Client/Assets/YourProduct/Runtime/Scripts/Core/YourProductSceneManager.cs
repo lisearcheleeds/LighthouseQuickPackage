@@ -7,61 +7,54 @@ using VContainer;
 namespace YourProduct.Core
 {
     /// <summary>
-    /// Wraps Lighthouse's SceneManager and catches unhandled transition exceptions.
-    /// When an unexpected exception occurs, it logs the error and reboots the application
-    /// rather than attempting partial recovery, which could leave the app in an inconsistent state.
+    /// Use this instead of ISceneManager. A transition that fails leaves the scenes in an unknown state, so the app is rebooted.
+    /// Requests that Lighthouse refuses, for example during another transition, are ignored.
     /// </summary>
     public sealed class YourProductSceneManager : IYourProductSceneManager
     {
         readonly ISceneManager sceneManager;
-        readonly ILauncher launcher;
+        readonly IApplicationLauncher applicationLauncher;
 
         public bool IsTransition => sceneManager.IsTransition;
 
         [Inject]
-        public YourProductSceneManager(ISceneManager sceneManager, ILauncher launcher)
+        public YourProductSceneManager(ISceneManager sceneManager, IApplicationLauncher applicationLauncher)
         {
             this.sceneManager = sceneManager;
-            this.launcher = launcher;
+            this.applicationLauncher = applicationLauncher;
         }
 
-        async UniTask IYourProductSceneManager.TransitionScene(
+        UniTask IYourProductSceneManager.TransitionScene(
             TransitionDataBase nextTransitionData,
             TransitionType transitionType,
             MainSceneId backMainSceneId)
         {
-            try
-            {
-                await sceneManager.TransitionScene(nextTransitionData, transitionType, backMainSceneId);
-            }
-            catch (OperationCanceledException)
-            {
-                throw;
-            }
-            catch (Exception e)
-            {
-                Debug.LogError($"[YourProductSceneManager] Unhandled exception during transition. Rebooting.\n{e}");
-                launcher.Reboot();
-            }
+            return Run(() => sceneManager.TransitionScene(nextTransitionData, transitionType, backMainSceneId));
         }
 
-        async UniTask IYourProductSceneManager.BackScene(TransitionType transitionType)
+        UniTask IYourProductSceneManager.BackScene(TransitionType transitionType)
+        {
+            return Run(() => sceneManager.BackScene(transitionType));
+        }
+
+        async UniTask Run(Func<UniTask> transition)
         {
             try
             {
-                await sceneManager.BackScene(transitionType);
+                await transition();
             }
-            catch (OperationCanceledException)
+            catch (LHSceneTransitionRefusedException e)
             {
-                throw;
+                // Nothing has changed.
+                Debug.LogWarning($"[YourProductSceneManager] The request was ignored. {e.Message}");
             }
-            catch (Exception e)
+            catch (Exception e) when (e is not OperationCanceledException)
             {
-                Debug.LogError($"[YourProductSceneManager] Unhandled exception during back transition. Rebooting.\n{e}");
-                launcher.Reboot();
+                Debug.LogError($"[YourProductSceneManager] Unhandled exception during a transition. Rebooting.\n{e}");
+
+                // The calling scene is destroyed by the reboot, so do not wait for it here.
+                applicationLauncher.Reboot().Forget();
             }
         }
-
-        UniTask IYourProductSceneManager.PreReboot() => sceneManager.PreReboot();
     }
 }

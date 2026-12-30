@@ -13,7 +13,5 @@ namespace YourProduct.Core
             MainSceneId backMainSceneId = default);
 
         UniTask BackScene(TransitionType transitionType = TransitionType.Auto);
-
-        UniTask PreReboot();
     }
 }

@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace YourProduct.Core
 {
-    [CreateAssetMenu(fileName = "RootLifetimeScopeSettings", menuName = "Scriptable Objects/RootLifetimeScopeSettings")]
+    [CreateAssetMenu(fileName = "RootLifetimeScopeData", menuName = "YourProduct/RootLifetimeScopeSettings")]
     public class RootLifetimeScopeSettings : ScriptableObject
     {
         [SerializeField] ProductLifetimeScope productLifetimeScopePrefab;
