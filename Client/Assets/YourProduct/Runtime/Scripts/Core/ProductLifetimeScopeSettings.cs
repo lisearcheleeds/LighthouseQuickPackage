@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace YourProduct.Core
 {
-    [CreateAssetMenu(fileName = "ProductLifetimeScopeSettings", menuName = "Scriptable Objects/ProductLifetimeScopeSettings")]
+    [CreateAssetMenu(fileName = "ProductLifetimeScopeSettings", menuName = "YourProduct/ProductLifetimeScopeSettings")]
     public class ProductLifetimeScopeSettings : ScriptableObject
     {
     }

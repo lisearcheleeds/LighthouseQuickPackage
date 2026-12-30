@@ -4,7 +4,7 @@ using VContainer.Unity;
 
 namespace YourProduct.Core
 {
-    public class RootLifetimeScope : VContainer.Unity.LifetimeScope
+    public class RootLifetimeScope : LifetimeScope
     {
         [SerializeField] RootLifetimeScopeSettings rootLifetimeScopeSettings;
 

@@ -1,30 +1,21 @@
 {
-    "name": "SampleProduct.Runtime",
-    "rootNamespace": "",
+    "name": "YourProduct.Runtime",
     "references": [
         "Lighthouse.Runtime",
-        "LighthouseExtends.InputLayer.Runtime",
-        "Unity.InputSystem",
-        "LighthouseExtends.Font.Runtime",
-        "LighthouseExtends.Language.Runtime",
+        "LighthouseExtends.Addressable.Runtime",
         "LighthouseExtends.Animation.Runtime",
+        "LighthouseExtends.Font.Runtime",
+        "LighthouseExtends.InputLayer.Runtime",
+        "LighthouseExtends.Language.Runtime",
         "LighthouseExtends.ScreenStack.Runtime",
-        "LighthouseExtends.UIComponent.Runtime",
+        "LighthouseExtends.TextMeshPro.Runtime",
         "LighthouseExtends.TextTable.Runtime",
-        "UniTask",
+        "LighthouseExtends.UIComponent.Runtime",
         "R3.Unity",
+        "UniTask",
         "VContainer",
+        "Unity.InputSystem",
         "Unity.TextMeshPro",
-        "UnityEngine.UI",
-        "LighthouseExtends.TextMeshPro.Runtime"
-    ],
-    "includePlatforms": [],
-    "excludePlatforms": [],
-    "allowUnsafeCode": false,
-    "overrideReferences": false,
-    "precompiledReferences": [],
-    "autoReferenced": false,
-    "defineConstraints": [],
-    "versionDefines": [],
-    "noEngineReferences": false
+        "UnityEngine.UI"
+    ]
 }

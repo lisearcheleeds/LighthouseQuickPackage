@@ -11,7 +11,7 @@ namespace YourProduct.LighthouseGenerated
     public static class YourProductMainSceneId
     {
         public static readonly MainSceneId None = new MainSceneId(1, string.Empty);
-        public static readonly MainSceneId FirstScene = new MainSceneId(2, "FirstScene");
+        public static readonly MainSceneId First = new MainSceneId(2, "First");
 
         public static ReadOnlySpan<MainSceneId> All
         {
@@ -20,7 +20,7 @@ namespace YourProduct.LighthouseGenerated
                 return new MainSceneId[]
                 {
                     None,
-                    FirstScene,
+                    First,
                 };
             }
         }

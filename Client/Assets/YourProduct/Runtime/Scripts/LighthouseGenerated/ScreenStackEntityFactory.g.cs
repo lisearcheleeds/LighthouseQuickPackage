@@ -9,13 +9,14 @@ using Cysharp.Threading.Tasks;
 using LighthouseExtends.ScreenStack;
 using VContainer;
 
-namespace YourProduct
+namespace YourProduct.LighthouseGenerated
 {
     public sealed class ScreenStackEntityFactory : IScreenStackEntityFactory
     {
         readonly IObjectResolver objectResolver;
         readonly IScreenStackInstanceFactory screenStackInstanceFactory;
 
+        [Inject]
         public ScreenStackEntityFactory(IObjectResolver objectResolver, IScreenStackInstanceFactory screenStackInstanceFactory)
         {
             this.objectResolver = objectResolver;
@@ -26,6 +27,7 @@ namespace YourProduct
         {
             return data switch
             {
+
                 _ => throw new ArgumentOutOfRangeException(nameof(data), data.GetType().FullName, "Unknown screenStack data type")
             };
         }
